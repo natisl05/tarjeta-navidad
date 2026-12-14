@@ -1,0 +1,638 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #629BB5;
+    color: #fff3e4;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* Boton de musica */
+.controles {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 30;
+}
+
+.controles button {
+    background: #085733;
+    color: #fff3e4;
+    border: 3px solid #d9a83c;
+    border-radius: 30px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.controles button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+}
+
+.controles button.activo {
+    background: #d9a83c;
+    color: #0c3321;
+    font-weight: 600;
+}
+
+/* Nieve */
+.nieve span {
+    position: fixed;
+    top: -30px;
+    color: rgba(255, 255, 255, 0.85);
+    pointer-events: none;
+    z-index: 20;
+    animation: caer 9s linear infinite;
+}
+
+.nieve span:nth-child(1) {
+    left: 5%;
+    animation-delay: 0s;
+    font-size: 15px;
+}
+
+.nieve span:nth-child(2) {
+    left: 15%;
+    animation-delay: -4s;
+    font-size: 22px;
+}
+
+.nieve span:nth-child(3) {
+    left: 25%;
+    animation-delay: -2s;
+}
+
+.nieve span:nth-child(4) {
+    left: 35%;
+    animation-delay: -6s;
+    font-size: 13px;
+}
+
+.nieve span:nth-child(5) {
+    left: 45%;
+    animation-delay: -1s;
+    font-size: 20px;
+}
+
+.nieve span:nth-child(6) {
+    left: 55%;
+    animation-delay: -5s;
+}
+
+.nieve span:nth-child(7) {
+    left: 65%;
+    animation-delay: -3s;
+    font-size: 22px;
+}
+
+.nieve span:nth-child(8) {
+    left: 75%;
+    animation-delay: -7s;
+}
+
+.nieve span:nth-child(9) {
+    left: 85%;
+    animation-delay: -2.5s;
+    font-size: 13px;
+}
+
+.nieve span:nth-child(10) {
+    left: 95%;
+    animation-delay: -4.5s;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Pantalla regalo */
+.portada {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    text-align: center;
+    background: radial-gradient(circle at 50% 45%, #629BB5, #B9D8E1 75%);
+    transition: opacity 0.6s, transform 0.6s;
+}
+
+.portada.saliendo {
+    opacity: 0;
+    transform: scale(1.1);
+}
+
+.portada__centro {
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: #f7dc8a;
+    border: 3px solid rgba(249, 223, 146, 0.662);
+    padding: 6px 14px;
+    border-radius: 20px;
+}
+
+.portada h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.6rem, 8vw, 4rem);
+    font-weight: 400;
+    color: #f7dc8a;
+}
+
+/* Regalo */
+.regalo {
+    position: relative;
+    width: 200px;
+    height: 220px;
+    margin-top: 20px;
+    cursor: pointer;
+    animation: flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.regalo:hover {
+    animation: agitar 0.5s ease-in-out infinite;
+}
+
+@keyframes agitar {
+    25% {
+        transform: rotate(-4deg);
+    }
+
+    75% {
+        transform: rotate(4deg);
+    }
+}
+
+/* Caja y tapa */
+.tapa,
+.caja {
+    background: linear-gradient(90deg, #d81f33 42%, #f7dc8a 42%, #f7dc8a 58%, #d81f33 58%);
+}
+
+.caja {
+    position: absolute;
+    top: 83px;
+    left: 10px;
+    width: 180px;
+    height: 130px;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.35);
+    z-index: 1;
+}
+
+.tapa {
+    position: absolute;
+    top: 45px;
+    left: 0;
+    width: 200px;
+    height: 40px;
+    border-radius: 6px;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+    z-index: 3;
+    transition: transform 0.7s ease;
+}
+
+/* Logo del instituto */
+.logo-regalo {
+    position: absolute;
+    width: 95px;
+    height: 95px;
+    object-fit: contain;
+    top: 75px;
+    left: 50%;
+    z-index: 1;
+    opacity: 0;
+    transform: translate(-50%, 30px) scale(0.5);
+    transition: transform 1s ease, opacity 0.8s ease;
+}
+
+.regalo.abierto .logo-regalo {
+    opacity: 1;
+    transform: translate(-50%, -75px) scale(1);
+}
+
+/* Lazo dorado */
+.lazo {
+    position: absolute;
+    top: 45px;
+    left: 50%;
+    z-index: 4;
+    transition: transform 0.7s ease;
+}
+
+.lazo i {
+    position: absolute;
+    left: -10px;
+    bottom: 5px;
+    width: 20px;
+    height: 48px;
+    border-radius: 50% 50% 20% 20%;
+    background: linear-gradient(90deg, #a8761a, #f7dc8a, #d9a83c);
+    transform-origin: 50% 100%;
+}
+
+.lazo i:nth-child(1) {
+    transform: rotate(-65deg);
+}
+
+.lazo i:nth-child(2) {
+    transform: rotate(-25deg);
+}
+
+.lazo i:nth-child(3) {
+    transform: rotate(25deg);
+}
+
+.lazo i:nth-child(4) {
+    transform: rotate(65deg);
+}
+
+.lazo b {
+    position: absolute;
+    left: -16px;
+    bottom: -6px;
+    width: 32px;
+    height: 26px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50%, #f7dc8a, #d9a83c);
+}
+
+/* Animacion regalo */
+.regalo.abierto {
+    animation: none;
+}
+
+.regalo.abierto .tapa {
+    transform: translateY(-85px) rotate(-14deg);
+}
+
+.regalo.abierto .lazo {
+    transform: translate(-15px, -90px) rotate(-18deg);
+}
+
+/* Botones */
+.btn {
+    display: inline-block;
+    background-color: #d81f33;
+    color: #ffffff;
+    border: 3px solid #f7dc8a;
+    border-radius: 30px;
+    padding: 10px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.25s, background-color 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    background-color: #f4293f;
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* Pantalla tarjeta */
+.escena {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 50px;
+    padding: 80px 20px 50px;
+    background: radial-gradient(circle at 50% 40%, #f4293f, #d81f33 65%, #9c0f22);
+}
+
+/* Cintas de las esquinas */
+.cinta {
+    position: absolute;
+    width: 420px;
+    height: 40px;
+    background: repeating-linear-gradient(60deg, #fff6ee 0 10px, #e3223a 10px 20px);
+    border-block: 3px solid #fff6ee;
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.25);
+}
+
+.cinta--arriba {
+    top: 60px;
+    left: -160px;
+    transform: rotate(-40deg);
+}
+
+.cinta--abajo {
+    bottom: 60px;
+    right: -160px;
+    transform: rotate(-40deg);
+}
+
+/* Arbol */
+.arbol-zona {
+    position: relative;
+    text-align: center;
+}
+
+.arbol {
+    width: 300px;
+    margin: 0 auto;
+}
+
+.estrella {
+    font-size: 48px;
+    line-height: 1;
+    animation: latido 2s ease-in-out infinite;
+}
+
+@keyframes latido {
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+.piso {
+    position: relative;
+    height: 110px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #1f7a3d, #114d26);
+}
+
+.piso1 {
+    width: 160px;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.piso2 {
+    width: 230px;
+    margin-top: -20px;
+    clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+}
+
+.piso3 {
+    width: 300px;
+    margin-top: -20px;
+    clip-path: polygon(23% 0, 77% 0, 100% 100%, 0 100%);
+}
+
+.tronco {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto;
+    background-color: #6b3f1f;
+    border-radius: 0 0 4px 4px;
+}
+
+/* Bolas animadas */
+.bola {
+    display: inline-block;
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    animation: pulsoBola 1.6s ease-in-out infinite;
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.15);
+}
+
+.b2,
+.b5 {
+    animation-delay: 0.5s;
+}
+
+.b3,
+.b6 {
+    animation-delay: 1s;
+}
+
+.roja {
+    background: radial-gradient(circle at 30% 30%, #ff6b7a, #d81f33);
+}
+
+.dorada {
+    background: radial-gradient(circle at 30% 30%, #fff0b5, #d9a83c);
+}
+
+.b1 {
+    top: 50px;
+    left: 67px;
+}
+
+.b2 {
+    top: 35px;
+    left: 75px;
+}
+
+.b3 {
+    top: 55px;
+    left: 135px;
+}
+
+.b4 {
+    top: 65px;
+    left: 55px;
+}
+
+.b5 {
+    top: 30px;
+    left: 138px;
+}
+
+.b6 {
+    top: 55px;
+    left: 218px;
+}
+
+@keyframes pulsoBola {
+    0%, 100% {
+        transform: scale(0.85);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.arbol__texto {
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+    color: #f7dc8a;
+    margin-top: 15px;
+}
+
+/* Tarjeta */
+.tarjeta {
+    position: relative;
+    width: 700px;
+    background-color: #fff3e4;
+    color: #4a1c1c;
+    text-align: center;
+    padding: 40px 30px;
+    border-radius: 4px;
+    box-shadow: 0 24px 40px rgba(80, 0, 15, 0.45);
+    transform: rotate(1.5deg);
+    transition: transform 0.4s;
+    animation: entrar 0.8s ease-out;
+}
+
+@keyframes entrar {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.9);
+    }
+}
+
+.tarjeta:hover {
+    transform: rotate(0deg) translateY(-6px);
+}
+
+.tarjeta::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 3px solid #d9a83c;
+    pointer-events: none;
+}
+
+.tarjeta__instituto {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #14492f;
+    margin-bottom: 10px;
+}
+
+.tarjeta h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3.2rem, 7vw, 4.4rem);
+    font-weight: 400;
+    color: #d81f33;
+    line-height: 1.1;
+    margin-top: 20px;
+}
+
+.tarjeta__mensaje {
+    margin: 16px 0;
+    line-height: 1.65;
+    font-size: 20px;
+}
+
+.tarjeta__anio {
+    color: #14492f;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+/* Compartir */
+.compartir {
+    padding: 50px 20px 70px;
+    background: radial-gradient(circle at 50% 0, #2d8058, #085733 80%);
+}
+
+.panel {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.panel h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 50px;
+    font-weight: 400;
+    color: #f7dc8a;
+    margin-bottom: 20px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    text-align: left;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.85rem;
+}
+
+.ancho {
+    grid-column: 1 / -1;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 3px solid transparent;
+    border-radius: 20px;
+    background-color: #fff3e4;
+    color: #3a1515;
+    font-family: inherit;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #d9a83c;
+}
+
+.botones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.aviso {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: #f7dc8a;
+    min-height: 1.2em;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .escena {
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .cinta {
+        width: 280px;
+        height: 28px;
+    }
+
+    .tarjeta {
+        width: 100%;
+    }
+
+    .tarjeta__mensaje {
+        font-size: 17px;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+    }
+}

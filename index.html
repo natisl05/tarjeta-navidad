@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felicitación Navideña - IES Enrique Tierno Galván</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Nieve -->
+    <div class="nieve">
+        <span>❄</span>
+        <span>❄</span>
+        <span>❄</span>
+        <span>❄</span>
+        <span>❄</span>
+        <span>❄</span>
+        <span>❄</span>
+        <span>❄</span>
+        <span>❄</span>
+        <span>❄</span>
+    </div>
+
+    <!-- Control de musica -->
+    <div class="controles">
+        <button type="button" id="btnMusica">🎵 Música: OFF</button>
+        <audio id="audioNavidad" src="musica.mp3" loop></audio>
+    </div>
+
+    <!-- Pantalla del regalo -->
+    <section id="portada" class="portada">
+
+        <p class="portada__centro">IES Enrique Tierno Galván · Madrid</p>
+        <h2 id="saludoPortada">Tienes una felicitación</h2>
+
+        <div id="regalo" class="regalo" tabindex="0">
+            <div id="confeti" class="confeti"></div>
+
+            <img src="img/tiernogalvan.png" class="logo-regalo" alt="Logo del instituto">
+
+            <div class="lazo">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <b></b>
+            </div>
+
+            <div class="tapa"></div>
+            <div class="caja"></div>
+        </div>
+
+        <button type="button" id="btnAbrir" class="btn">Abrir el regalo</button>
+
+    </section>
+
+    <!-- Pantalla de la felicitacion -->
+    <main id="felicitacion" class="oculto">
+
+        <section class="escena">
+
+            <div class="cinta cinta--arriba"></div>
+            <div class="cinta cinta--abajo"></div>
+
+            <!-- Arbol de Navidad -->
+            <div class="arbol-zona">
+                <div class="arbol">
+
+                    <div class="estrella">⭐</div>
+
+                    <div class="piso piso1">
+                        <span class="bola roja b1"></span>
+                    </div>
+
+                    <div class="piso piso2">
+                        <span class="bola dorada b2"></span>
+                        <span class="bola roja b3"></span>
+                    </div>
+
+                    <div class="piso piso3">
+                        <span class="bola roja b4"></span>
+                        <span class="bola dorada b5"></span>
+                        <span class="bola roja b6"></span>
+                    </div>
+
+                    <div class="tronco"></div>
+
+                </div>
+                    <p class="arbol__texto">La magia de la Navidad</p>
+            </div>
+
+            <!-- Tarjeta -->
+            <article class="tarjeta">
+
+                <img class="tarjeta__logo" src="img/tiernogalvan.png" alt="Logo del instituto">
+
+                <p class="tarjeta__instituto">IES Enrique Tierno Galván · Madrid</p>
+
+                <p id="textoPara" class="tarjeta__para"></p>
+
+                <h1>Feliz Navidad</h1>
+
+                <p id="textoMensaje" class="tarjeta__mensaje">
+                    Desde el IES Enrique Tierno Galván deseamos a todo el alumnado, profesorado y familias unas felices fiestas llenas de ilusión, descanso y buenos momentos.
+                </p>
+
+                <p class="tarjeta__anio">
+                    y próspero año <strong>2027</strong>
+                </p>
+
+                <p id="textoDe" class="tarjeta__de"></p>
+
+            </article>
+
+        </section>
+
+        <!-- Personalizar y compartir -->
+        <section class="compartir">
+
+            <div class="panel">
+
+                <h2>Personaliza y comparte</h2>
+
+                <form id="formPersonalizar">
+
+                    <label>
+                        Para:
+                        <input type="text" id="inputPara" maxlength="35" placeholder="Familia / Amigos">
+                    </label>
+
+                    <label>
+                        De:
+                        <input type="text" id="inputDe" maxlength="35" placeholder="Tu nombre">
+                    </label>
+
+                    <label class="ancho">
+                        Mensaje:
+                        <textarea id="inputMensaje" rows="3" maxlength="200">Desde el IES Enrique Tierno Galván deseamos a todo el alumnado, profesorado y familias unas felices fiestas llenas de ilusión, descanso y buenos momentos.</textarea>
+                    </label>
+
+                </form>
+
+                <div class="botones">
+
+                    <button type="button" id="btnCopiar" class="btn">Copiar enlace 🔗</button>
+
+                    <a id="btnWhatsapp" class="btn" target="_blank" rel="noopener">WhatsApp</a>
+
+                    <a id="btnCorreo" class="btn">Correo</a>
+
+                    <a id="btnX" class="btn" target="_blank" rel="noopener">X</a>
+
+                </div>
+
+                <p id="avisoCopiar" class="aviso"></p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
